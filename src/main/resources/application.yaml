@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: AppSmartClassroom
+
+  r2dbc:
+    url: r2dbc:postgresql://dpg-d532plf5r7bs73dheiv0-a.oregon-postgres.render.com:5432/smart_classroom_5yol?sslMode=require
+    username: zisco
+    password: XsSvKEneStzz82M0PLWUUMxtPtBUMUzC
+    pool:
+      initial-size: 2
+      max-size: 10
+      max-idle-time: 10m
+
+
+
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    io.r2dbc.postgresql: INFO
+    reactor.netty: WARN
+
+
+server:
+  port: ${PORT:8080}
+
